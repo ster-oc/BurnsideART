@@ -1,0 +1,28 @@
+module
+
+public import ART.Turns.InteriorTransport
+
+/-! # Positioned maximal occurrences inside an actual shared word window -/
+
+@[expose] public section
+
+namespace ART
+
+/-- The actual left cut is retained inside a common prefix. -/
+theorem IsMaximalRankOccurrence.in_common_prefix (m n : ℕ)
+    (hm : 2 ≤ m) (hn : Odd n) (hbound : 557 ≤ n) (s : ℕ)
+    {triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
+      FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
+        FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m)}
+    (hprev : ∀ i, i ≤ s - 1 → RankCoreHypotheses m n i triangles)
+    (A B : FreeGroup (Fin m)) (L u R common oldTail newTail : List (Fin m × Bool))
+    (hmax : IsMaximalRankOccurrence n s A L u R)
+    (hA : A.toWord = common ++ oldTail) (hB : B.toWord = common ++ newTail)
+    (hinside : L.length + u.length < common.length) :
+    ∃ tail : List (Fin m × Bool), common = L ++ u ++ tail ∧ tail ≠ [] ∧
+      R = tail ++ oldTail ∧ IsMaximalRankOccurrence n s B L u (tail ++ newTail) := by
+  obtain ⟨tail, hne, hcommon, hR, hnew⟩ := exists_maximalRankOccurrence_in_common_prefix
+    m n hm hn hbound s hprev A B common oldTail newTail L u R hA hB hmax hinside
+  exact ⟨tail, hcommon, hne, hR, hnew⟩
+
+end ART

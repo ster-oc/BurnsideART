@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: ART
+  description: 'Lean 4 formalization of the Atkarskaya–Rips–Tent infinitude theorem: the free
+    Burnside group on m generators is infinite for m >= 2 and every odd exponent n >= 557. The
+    development includes ranked relators, canonical forms, stabilization, and explicit overlap-free
+    and cube-free word combinatorics using the Thue–Morse sequence.'
+  authors:
+  - ster-oc (https://github.com/ster-oc)
+  - Elias Judin (https://github.com/eliasjudin)
+  responsible_maintainers:
+  - ster-oc (https://github.com/ster-oc)
+  license: Apache-2.0
+repository:
+  role: substantive-development
+sources:
+- title: The Burnside problem for odd exponents
+  authors:
+  - Agatha Atkarskaya
+  - Eliyahu Rips
+  - Katrin Tent
+  id: https://arxiv.org/abs/2303.15997
+  type: article
+  location: Theorem 2.1 and its proof through Section 8
+  relationship: formalizes
+  author_endorsement: other
+  note: Formalizes the existing infinitude result, not a new theorem by the formalizers. Source-author
+    participation or endorsement is not established in the available project records and is
+    not claimed. The paper is linked, not distributed. Supporting classical word combinatorics
+    is proved explicitly using the Thue–Morse sequence.
+related_formalizations:
+- id: https://github.com/leanprover-community/mathlib4
+  relationship: builds-on
+  note: Uses Mathlib's FreeGroup and PresentedGroup and its formalized algebra and word-combinatorics
+    APIs. Exact revisions are recorded in the Lake configuration and manifest.
+classification:
+  arxiv:
+  - math.GR
+  msc2020:
+  - 20F50
+  - 20F05
+  - 20F06
+  - 68R15
+status:
+  scope: Infinitude of the free Burnside group on at least two generators at every odd exponent
+    at least 557. The ranked canonical-form construction and word combinatorics are supporting
+    ingredients; the sole Comparator challenge is the group infinitude theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: ART.freeBurnside_infinite
+    file: ART/Infinitude.lean
+    statement: For every natural m >= 2 and odd natural n >= 557, the quotient of the free group
+      on Fin m by the normal closure of all nth powers is infinite.
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_declaration: ART.Results.freeBurnside_infinite
+    comparator_config: comparator.json
+    literature_dependencies: []
+  comparator:
+    status: pending
+    config: comparator.json
+    command: lake comparator --config comparator.json
+    note: No successful sandboxed Comparator run is claimed for this snapshot. Run the configured
+      Lean and NanoDa checks under Linux with bubblewrap.
+automation:
+  methods:
+  - method: manual
+    framework: Human mathematical direction and collaboration
+    tool_setup: Human contributors selected the source theorem, directed the formalization,
+      resolved interpretation and repair choices, and determined the intended public scope and
+      attribution.
+  - method: agent
+    models:
+    - OpenAI models through Codex; exact revisions not recorded for every development session
+    framework: OpenAI Codex
+    tool_setup: Interactive Codex-assisted Lean development using Lean LSP MCP, source editing,
+      compiler diagnostics and proof checks. The README, metadata and Comparator preparation
+      also received Codex assistance.
+    prompting_notes: Follow the ART argument through named ingredients, construct the definitions
+      and their laws, and prove the final word-combinatorics input with an explicit Thue–Morse
+      witness.
+  notes: Joint work with Elias Judin. Codex was used substantially in producing the formalization
+    and this project packaging. Historical per-session model identifiers, costs and timings
+    are not completely recorded; no quantitative claim about them is made.
+fidelity:
+  divergences: The headline statement preserves m >= 2, Odd n and n >= 557. Mathlib's PresentedGroup
+    expresses the quotient by the normal closure of all nth powers directly. The proof constructs
+    ranked canonical forms and an explicit Thue-Morse sequence for its supporting word combinatorics.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Local compilation and proof/dependency checks passed with the pinned toolchain. The
+    main theorem uses only propext, Classical.choice and Quot.sound. A sandboxed Comparator
+    run is still pending. No independent peer review, source-author endorsement or registry
+    acceptance is asserted.
+alignment:
+  namespace: ART
+  statements:
+  - source: Theorem 2.1
+    lean: ART.freeBurnside_infinite
+    module: ART.Infinitude
+    status: proved; sandboxed comparator pending
+acknowledgements: 'Mathematical source: Agatha Atkarskaya, Eliyahu Rips and Katrin Tent. Formalization:
+  joint work by ster-oc and Elias Judin, with OpenAI Codex. Built on Lean, Mathlib and the contributions
+  of their communities.'
