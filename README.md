@@ -13,8 +13,8 @@ theorem ART.freeBurnside_infinite (m n : ℕ) (hm : 2 ≤ m) (hn : Odd n)
     Infinite (PresentedGroup (Set.range fun w : FreeGroup (Fin m) => w ^ n))
 ```
 
-This is joint formalization work by [ster-oc](https://github.com/ster-oc) and
-[Elias Judin](https://github.com/eliasjudin), developed with OpenAI Codex.
+This is joint formalization work by [Elias Judin](https://github.com/eliasjudin) and
+[Stefano Rocca](https://github.com/ster-oc), developed with OpenAI Codex.
 The mathematical theorem is due to Atkarskaya, Rips and Tent. Sources,
 contributions and AI assistance are recorded in `formalization.yaml`.
 
