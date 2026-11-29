@@ -53,19 +53,20 @@ To compile the solution wrapper:
 lake build Solution
 ```
 
-To run the sandboxed comparison, use a non-root Linux account with `bubblewrap`
-installed and run:
+To reproduce the paranoid check, start from a fresh checkout with no `.lake`
+directory and run the following as a non-root Linux user with `bubblewrap` installed.
 
 ```sh
-lake comparator --config comparator.json
+lake comparator --paranoid --config comparator.json
 ```
 
-The configuration permits only `propext`, `Classical.choice` and `Quot.sound`,
-and requests both Lean's checker and the bundled NanoDa checker.
-
-The library and Solution compile with the pinned toolchain, and the main proof
-uses only the three permitted axioms. A successful sandboxed Comparator run
-has not yet been recorded for this snapshot.
+On 28 November 2026, the sandboxed check passed at
+[commit `4b46cc1`](https://github.com/ster-oc/BurnsideART/commit/4b46cc1e97dfad15f906c1c1044987bfd13419aa).
+With Lean 4.36.0, Comparator matched `ART.Results.freeBurnside_infinite` to
+the challenge and checked its proof against the three permitted axioms
+(`propext`, `Classical.choice` and `Quot.sound`). Every kernel accepted the
+solution. The command exited 0 after 12 min 17.74 s.
+[Full run log](verification/comparator-4b46cc1.log)
 
 ## License
 

@@ -66,11 +66,13 @@ status:
     comparator_config: comparator.json
     literature_dependencies: []
   comparator:
-    status: pending
+    status: passed
     config: comparator.json
-    command: lake comparator --config comparator.json
-    note: No successful sandboxed Comparator run is claimed for this snapshot. Run the configured
-      Lean and NanoDa checks under Linux with bubblewrap.
+    command: lake comparator --paranoid --config comparator.json
+    verified_commit: 4b46cc1e97dfad15f906c1c1044987bfd13419aa
+    run_log: verification/comparator-4b46cc1.log
+    note: On 28 November 2026, the clean source run under non-root Linux with bubblewrap
+      exited 0. All kernels accepted the solution with Lean 4.36.0.
 automation:
   methods:
   - method: manual
@@ -99,16 +101,16 @@ review:
   status: self-assessed
   reviewers: []
   notes: Local compilation and proof/dependency checks passed with the pinned toolchain. The
-    main theorem uses only propext, Classical.choice and Quot.sound. A sandboxed Comparator
-    run is still pending. No independent peer review, source-author endorsement or registry
-    acceptance is asserted.
+    main theorem uses only propext, Classical.choice and Quot.sound. The sandboxed paranoid
+    Comparator check passed at the commit recorded under status.comparator. No independent
+    peer review, source-author endorsement or registry acceptance is asserted.
 alignment:
   namespace: ART
   statements:
   - source: Theorem 2.1
     lean: ART.freeBurnside_infinite
     module: ART.Infinitude
-    status: proved; sandboxed comparator pending
+    status: proved and verified by sandboxed paranoid Comparator
 acknowledgements: 'Mathematical source: Agatha Atkarskaya, Eliyahu Rips and Katrin Tent. Formalization:
   joint work by ster-oc and Elias Judin, with OpenAI Codex. Built on Lean, Mathlib and the contributions
   of their communities.'
